@@ -17,8 +17,6 @@ The Rag Chatbot is a Python application running in terminal (as per Jesus' reque
 ------------
 rag-chatbot/
 │
-├── main.py                          # Entry point
-├── config.py                        # Configuration settings
 ├── requirements.txt                 # Dependencies
 ├── .gitignore
     └── .env                         # Environment variables
@@ -26,13 +24,3 @@ rag-chatbot/
 │   └── (your PDF files)
 │
 └── scripts/                         # Helper functions folder
-    ├── __init__.py
-    ├── pdf_processor.py
-    ├── text_splitter.py
-    ├── text_ingestor.py
-    ├── vector_store.py
-    ├── conversation.py
-    ├── agent.py
-    ├── history.py
-    └── utils.py
-
