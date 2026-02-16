@@ -15,26 +15,29 @@ The Rag Chatbot is a Python application running in terminal (as per Jesus' reque
 
 ## Folder structure
 
+<details>
+<summary><strong>Project Structure</strong></summary>
+
+```text
 rag-chatbot/
-│
-├── main.py                          # Entry point
-├── config.py                        # Configuration settings
-├── requirements.txt                 # Dependencies
+├── main.py
+├── config.py
+├── requirements.txt
 ├── .gitignore
-    └── .env                         # Environment variables
-├── data/                            # Folder for PDFs
-│   └── (your PDF files)
-│
-└── scripts/                         # Helper functions folder
-    ├── __init__.py
+├── .env
+├── data/
+│   └── *.pdf
+└── scripts/
     ├── pdf_processor.py
     ├── text_splitter.py
     ├── text_ingestor.py
     ├── vector_store.py
-    ├── conversation.py
     ├── agent.py
+    ├── conversation.py
     ├── history.py
     └── utils.py
+```
+</details>
 
 This folder structure is designed to make your RAG (Retrieval-Augmented Generation) chatbot modular, scalable, testable, and easy to maintain. Each directory and file has a single, clear responsibility, which is a best practice in production-grade ML and software systems.   
 - Each part of the RAG pipeline is isolated into its own module: 
