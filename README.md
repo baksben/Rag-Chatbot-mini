@@ -1,7 +1,7 @@
 # Rag Chatbot
 
 ## Assignment Instructions
-------------
+
 The challenge is to build a solution that simulates an AI flow (optionally agent-based) and augmented retrieval (RAG): from data ingestion to contextualized querying. This should include:  
 - Ingestion Pipeline: allowing the system to process different types of information (plain text, PDF documents, etc.) and prepare it for analysis. 
 - Semantic Indexing: generating embeddings and storing them in a vector database (e.g., FAISS, Pinecone, Weaviate, Chroma). 
@@ -10,11 +10,11 @@ The challenge is to build a solution that simulates an AI flow (optionally agent
 - Interface or API: optionally allowing queries to be made and displaying the generated response, along with the sources used or intermediate reasoning. ● History: optionally recording queries and results, so the system's performance can be evaluated or errors analyzed. 
 
 ## Introduction
-------------
+
 The Rag Chatbot is a Python application running in terminal (as per Jesus' request) that allows you to chat with PDF documents. You can ask questions about the PDFs using natural language, and the application will provide relevant responses based on the content of the documents. This bot utilizes a language model to generate accurate answers to your queries. Please note that the bot will only respond to questions related to the loaded PDFs.
 
 ## Folder structure
-------------
+
 rag-chatbot/
 │
 ├── main.py                          # Entry point
@@ -61,7 +61,7 @@ Encapsulates vector DB logic (FAISS, Chroma, Pinecone).
 - - `utils.py`: Shared helpers (logging, formatting, cleaning). Keeps core modules clean, and encourages reuse.
 
 ### Conceptual Mapping to RAG architecture
----------------------------------------
+
 | RAG Component       | Folder/File                            |
 | ------------------- | -------------------------------------- |
 | Data ingestion      | `pdf_processor.py`, `text_ingestor.py` |
@@ -72,41 +72,10 @@ Encapsulates vector DB logic (FAISS, Chroma, Pinecone).
 | User interaction    | `conversation.py`                      |
 | App bootstrap       | `main.py`                              |
 
-## RAG flow
-------------
-flowchart TD
-    %% Ingestion
-    A[PDF / TXT Files<br/>data/] --> B[Document Loader<br/>PDF pages + TXT]
-    B --> C[Text Splitter<br/>Chunking + Metadata]
-    C --> D[Embedding Model<br/>text-embedding-3-small]
-    D --> E[FAISS Vector Store<br/>Persisted on Disk]
-    E --> F[Manifest<br/>index metadata]
-
-    %% Chat / Query
-    G[User Query] --> H[RAG Agent]
-    H --> I[Retriever<br/>FAISS similarity search]
-    I --> J{Retrieval<br/>Confidence OK?}
-
-    %% Decision
-    J -- No --> K[Refusal<br/>Cannot find answer in documents]
-    J -- Yes --> L[LLM Answer Generator<br/>Grounded Prompt]
-
-    %% Output
-    L --> M[Final Answer<br/>+ Evidence Quotes]
-    M --> N[Sources<br/>filename + page]
-    N --> O[History Logger<br/>JSONL]
-
-    %% Styling (optional)
-    classDef storage fill:#f6f8fa,stroke:#333,stroke-width:1px
-    classDef agent fill:#fff3cd,stroke:#333,stroke-width:1px
-    class E,F,O storage
-    class H agent
-
-
 ## How It Works
-------------
 
-![MultiPDF Chat App Diagram](./docs/PDF-LangChain.jpg)
+
+![Rag Chatbot mini](./img/rag_pipeline.png)
 
 The application follows these steps to provide responses to your questions:
 
@@ -125,7 +94,7 @@ The application follows these steps to provide responses to your questions:
 7. Displays source citations (file name and page) and logs all interactions for evaluation
 
 ## Dependencies and Installation
-----------------------------
+
 To install the Rag Chatbot, please follow these steps:
 
 1. Clone the repository to your local machine.
@@ -141,7 +110,7 @@ OPENAI_API_KEY=your_api_key
 ```
 
 ## Usage
------
+
 To use the Rag Chatbot, follow these steps:
 
 1. Ensure that you have installed the required dependencies and added the OpenAI API key to the `.env` file.
@@ -155,9 +124,9 @@ To use the Rag Chatbot, follow these steps:
 4. Ask questions in natural language about the loaded PDFs using the terminal interface.
 
 ## Contributing
-------------
+
 This repository contains the take-home assignment provided by [MTI](https://www.mingothings.com/). After an engaging interview with Jesús and Cris, I hope this chatbot effectively demonstrates my expertise in the field. 
 
 ## License
--------
+
 The Rag Chatbot is released under the [MIT License](https://opensource.org/licenses/MIT).
