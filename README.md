@@ -55,6 +55,9 @@ Separates data from code, makes ingestion reproducible.
 Acts as a controlled ingestion interface, prevents logic duplication, clean abstraction between raw text and embeddings.
 - - `vector_store.py`: Embedding + storage + retrieval. 
 Encapsulates vector DB logic (FAISS, Chroma, Pinecone).
+- - `conversation.py`: Handles user input/output flow. Supports multi-turn interactions cleanly.
+- - `history.py`: Manages conversation memory. 
+- - `agent.py`: Decision-making layer (LLM orchestration). Central place for prompt logic, easy to add tools, function calls, or routing, aligns with modern agent-based LLM architectures. 
 - - `utils.py`: Shared helpers (logging, formatting, cleaning). Keeps core modules clean, and encourages reuse.
 
 ### Conceptual Mapping to RAG architecture
@@ -100,6 +103,27 @@ flowchart TD
     class H agent
 
 
+## How It Works
+------------
+
+![MultiPDF Chat App Diagram](./docs/PDF-LangChain.jpg)
+
+The application follows these steps to provide responses to your questions:
+
+1. Ingests PDF and text documents and extracts their content
+
+2. Splits content into chunks while preserving source and page metadata
+
+3. Generates embeddings and stores them in a persistent FAISS vector database
+
+4. At query time, an agent retrieves the most relevant chunks
+
+5. The agent checks retrieval confidence and refuses to answer if information is insufficient
+
+6. Generates answers strictly from retrieved content
+
+7. Displays source citations (file name and page) and logs all interactions for evaluation
+
 ## Dependencies and Installation
 ----------------------------
 To install the Rag Chatbot, please follow these steps:
@@ -116,3 +140,24 @@ To install the Rag Chatbot, please follow these steps:
 OPENAI_API_KEY=your_api_key
 ```
 
+## Usage
+-----
+To use the Rag Chatbot, follow these steps:
+
+1. Ensure that you have installed the required dependencies and added the OpenAI API key to the `.env` file.
+
+2. Create an environment and `pip install -r requirements.txt`. Conda activate "env-name".  
+
+2. Run the `python main.py --ingest` in terminal, this builds and saves the searchable knowledge base that the chatbot uses to answer questions.  IF you are using the same PDF file, this needs to be run just once. 
+
+3. Run `python main.py --chat` starts an interactive chatbot that answers questions using the already-ingested documents.
+
+4. Ask questions in natural language about the loaded PDFs using the terminal interface.
+
+## Contributing
+------------
+This repository contains the take-home assignment provided by [MTI](https://www.mingothings.com/). After an engaging interview with Jesús and Cris, I hope this chatbot effectively demonstrates my expertise in the field. 
+
+## License
+-------
+The Rag Chatbot is released under the [MIT License](https://opensource.org/licenses/MIT).
