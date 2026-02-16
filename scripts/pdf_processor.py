@@ -26,6 +26,37 @@ def get_pdf_paths(folder_path: str = DATA_FOLDER) -> List[str]:
     return pdf_paths
 
 
+# def extract_documents_from_pdf(pdf_path: str, verbose: bool = False) -> List[Document]:
+#     """Extract per-page Documents with metadata."""
+#     docs: List[Document] = []
+#     filename = os.path.basename(pdf_path)
+
+#     try:
+#         reader = PdfReader(pdf_path)
+#         for page_idx, page in enumerate(reader.pages, start=1):
+#             extracted = page.extract_text() or ""
+#             extracted = extracted.strip()
+
+#             if not extracted:
+#                 if verbose:
+#                     print(f"No text extracted from page {page_idx} in {filename}")
+#                 continue
+
+#             docs.append(
+#                 Document(
+#                     page_content=extracted,
+#                     metadata={
+#                         "source": filename,
+#                         "page": page_idx,
+#                         "type": "pdf",
+#                     },
+#                 )
+#             )
+#     except Exception as e:
+#         print(f"Error reading {filename}: {e}")
+
+#     return docs
+
 def extract_documents_from_pdf(pdf_path: str, verbose: bool = False) -> List[Document]:
     """
     Go through a PDF file page by page and turn each page into a document.
@@ -68,6 +99,26 @@ def extract_documents_from_pdf(pdf_path: str, verbose: bool = False) -> List[Doc
     
     return documents
 
+
+# def process_pdf_folder(folder_path: str = DATA_FOLDER, verbose: bool = True) -> List[Document]:
+#     """Process all PDFs in folder and return a list of per-page Documents."""
+#     pdf_paths = get_pdf_paths(folder_path)
+
+#     if verbose:
+#         print(f"Found {len(pdf_paths)} PDF file(s) in '{folder_path}'")
+
+#     all_docs: List[Document] = []
+#     for path in pdf_paths:
+#         filename = os.path.basename(path)
+#         if verbose:
+#             print(f"Reading: {filename}")
+#         docs = extract_documents_from_pdf(path, verbose=verbose)
+#         all_docs.extend(docs)
+#         if verbose:
+#             total_chars = sum(len(d.page_content) for d in docs)
+#             print(f"Extracted {total_chars:,} characters from {filename} ({len(docs)} page-docs)")
+
+#     return all_docs
 
 def process_pdf_folder(folder_path: str = DATA_FOLDER, verbose: bool = True) -> List[Document]:
     """
