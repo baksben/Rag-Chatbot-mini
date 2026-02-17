@@ -11,17 +11,6 @@ from config import HISTORY_PATH
 #===========================
 # History logging
 #===========================
-# def log_interaction(question: str, answer: str, sources: List[Dict[str, Any]], latency_s: float):
-#     os.makedirs(os.path.dirname(HISTORY_PATH), exist_ok=True)
-#     record = {
-#         "ts": datetime.utcnow().isoformat() + "Z",
-#         "question": question,
-#         "answer": answer,
-#         "sources": sources,
-#         "latency_s": round(latency_s, 4),
-#     }
-#     with open(HISTORY_PATH, "a", encoding="utf-8") as f:
-#         f.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 def log_interaction(question: str, answer: str, sources: List[Dict[str, Any]], latency_s: float):
     """

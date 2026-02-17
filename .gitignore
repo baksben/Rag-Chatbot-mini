@@ -1,2 +1,4 @@
 .env
+# Ignore specific files
 Summary.docx
+notebook.ipynb

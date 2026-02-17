@@ -139,6 +139,83 @@ To use the Rag Chatbot, follow these steps:
 
 4. Ask questions in natural language about the loaded PDFs using the terminal interface.
 
+## Result
+After running `python main.py --ingest` you will get this answer'
+```commandline
+Got 5,028 characters from evaluation_data_scientist.pdf (2 pages)
+Found 0 text file(s) in 'data'
+ℹ️  Loaded 2 document units (PDF pages + TXT files)
+✂️ Splitting documents into chunks...
+✂️ Split documents into 6 chunks
+   Average chunk size: 940 chars
+   Chunk size range: 906 - 983 chars
+   Total size: 5,641 chars
+📦 Creating vector store...
+📦 Creating vector store...
+✅ Vector store created with 6 vectors
+💾 Persisting vector store...
+💾 Vector store saved to 'data/index/faiss'
+🧾 Writing manifest...
+✅ Ingestion complete ✅
+```
+
+When you run `python main.py --chat` you will get this answer;
+```commandline
+🤖 Starting chat mode...
+
+ℹ️  Loaded manifest: embedding_model=text-embedding-3-small chunks=6
+📂 Loading vector store from 'data/index/faiss'...
+✅ Vector store loaded with 6 vectors
+
+============================================================
+🤖  RAG CHATBOT - Ask questions about your PDF documents
+============================================================
+📌 Commands:
+   • Type your question and press Enter
+   • Type 'exit' or 'quit' to stop
+   • Type 'reset' to clear conversation history
+   • Type 'stats' to see document statistics
+============================================================
+
+You: how long is the contract?
+
+Bot: The contract is initially a 9 Month Fixed Term Contract.
+
+Sources:
+- evaluation_data_scientist.pdf, page 1, chunk 0
+
+Sources:
+ - evaluation_data_scientist.pdf (page 1, chunk 0, score=1.4994): AI Evaluation Data Scientist   This is initially a ( 9 Month Fixed Term Contract - Hybrid working fr...)
+ - evaluation_data_scientist.pdf (page 2, chunk 5, score=1.5716): training and evaluation.   • Proven experience with agent -based architectures (task decomposition, ...)
+ - evaluation_data_scientist.pdf (page 1, chunk 3, score=1.6766): failure modes (reasoning, grounding, hallucinations, tool failures), and provide actionable insights...
+ - evaluation_data_scientist.pdf (page 2, chunk 4, score=1.6967): Required minimum Qualifications   • Master's or Ph.D. in Computer Science, Machine Learning, Data Sc...
+ 
+ You: exit
+
+============================================================
+👋 Thank you for using RAG Chatbot! Goodbye!
+============================================================
+
+⏱️  chat_mode took 295.83 seconds
+```
+Here you can see the question from the user "You" and response from the bot "Bot". The score next to the sources are the similarity scores.  
+After you are done you can type "exit" - to exit the chat or "stats" to see the statistics from the manifest'
+
+```commandline
+You: stats
+
+📊 Index stats (from manifest):
+ - embedding_model: text-embedding-3-small
+ - created_at:      2026-02-17T08:43:36.899819Z
+ - num_doc_units:   2
+ - num_chunks:      6
+ - chunk_size:      1000
+ - chunk_overlap:   200
+ - retrieval_k:     4
+
+📦 Vector store:
+ - vectors:         6
+```
 ## Contributing
 
 This repository contains the take-home assignment provided by [MTI](https://www.mingothings.com/). After an engaging interview with Jesús and Cris, I hope this chatbot effectively demonstrates my expertise in the field. 
