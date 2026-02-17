@@ -134,11 +134,15 @@ To use the Rag Chatbot, follow these steps:
 
 2. Create an environment and `pip install -r requirements.txt`. Conda activate "env-name".  
 
-2. Run the `python main.py --ingest` in terminal, this builds and saves the searchable knowledge base that the chatbot uses to answer questions.  IF you are using the same PDF file, this needs to be run just once. 
+3. Insert your Pdf file or txt file in the `data/` folder, if you have a url link, insert it in the `url.txt` file. It will go to the link and extract the text in that url link.
 
-3. Run `python main.py --chat` starts an interactive chatbot that answers questions using the already-ingested documents.
+4. Run the `python main.py --ingest` in terminal, this builds and saves the searchable knowledge base that the chatbot uses to answer questions.  If you are using the same PDF file or txt, or url link, this needs to be run just once. 
 
-4. Ask questions in natural language about the loaded PDFs using the terminal interface.
+5. Run `python main.py --chat` starts an interactive chatbot that answers questions using the already-ingested documents.
+
+6. Ask questions in natural language about the loaded PDFs using the terminal interface.
+
+7. You can look at the stats by typing `stats` and also exit by typing `exit`. 
 
 ### 7.1 Result
 After running `python main.py --ingest` you will get this answer'
@@ -219,7 +223,7 @@ You: stats
 ```
 ## 8. Contributing
 
-This repository contains the take-home assignment provided by [MTI](https://www.mingothings.com/). After an engaging interview with Jesús and Cris, I hope this chatbot effectively demonstrates my expertise in the field. 
+This repository contains the take-home assignment provided by [MTI](https://www.mingothings.com/). After an engaging interview with Jesús and Cris, I hope this chatbot effectively demonstrates my expertise in the field. I really enjoyed this take-home and if given the chance I know there is more to learn and improve.  
 
 ## 9. License
 
