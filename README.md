@@ -41,6 +41,7 @@ rag-chatbot/
 │
 └── scripts/                 # Core scripts
     ├── pdf_processor.py     # Loads and parses PDFs into LangChain Documents
+    ├── url_ingestor.py      # Loads and parses url texts from url.txt into LangChain Documents
     ├── text_splitter.py     # Splits documents into chunks (recursive / non-recursive)
     ├── text_ingestor.py     # Orchestrates ingestion pipeline (load => split => index)
     ├── vector_store.py      # Embeddings, FAISS creation, persistence, retrieval
@@ -66,6 +67,7 @@ Keeps credentials out of Git, follows security best practices, easy to rotate ke
 Separates data from code, makes ingestion reproducible.
 - `scripts/`: Modular RAG pipeline components. 
 - - `pdf_processor.py`: Extract raw text from PDFs. PDF parsing is isolated (often brittle), easy to swap libraries (PyPDF, pdfplumber, OCR), makes ingestion robust.
+- - `url_ingestor.py`: Extracts raw text from url links saved in url.txt file. 
 - - `text_splitter.py`: Chunk text for embeddings. Chunking strategy is critical in RAG, easy to tune chunk size / overlap, supports experimentation (semantic vs fixed splits). 
 - - `text_ingestor.py`: Pipeline step that combines. loading, cleaning, chunking, metadata attachment
 Acts as a controlled ingestion interface, prevents logic duplication, clean abstraction between raw text and embeddings.
@@ -80,7 +82,7 @@ Encapsulates vector DB logic (FAISS, Chroma, Pinecone).
 
 | RAG Component       | Folder/File                            |
 | ------------------- | -------------------------------------- |
-| Data ingestion      | `pdf_processor.py`, `text_ingestor.py` |
+| Data ingestion      | `pdf_processor.py`, `text_ingestor.py` , `url_ingestor.py`|
 | Chunking            | `text_splitter.py`                     |
 | Embeddings & search | `vector_store.py`                      |
 | Context management  | `history.py`                           |
