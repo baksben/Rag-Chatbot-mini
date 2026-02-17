@@ -38,7 +38,7 @@ def ingest_pipeline(verbose: bool = True):
     # Reads all PDFs and TXTs from the data/ folder and returns a list of document units (pages + files)
     pdf_docs = process_pdf_folder(verbose=verbose)
     txt_docs = process_txt_folder(verbose=verbose)
-    
+
     # URLs from data/urls.txt
     urls_path = os.path.join("data", "urls.txt")
     url_docs = []
@@ -52,7 +52,7 @@ def ingest_pipeline(verbose: bool = True):
     if not docs:
         print_error("No documents found. Add PDFs or TXTs to the 'data/' folder.")
 
-    print_info(f"Loaded {len(docs)} document units (PDF pages + TXT files)")
+    print_info(f"Loaded document units (PDF pages + TXT files)")
 
     print(" Splitting documents into chunks...")
     chunks = split_documents(docs, recursive=True, verbose=verbose) # Splits documents using recursive character-based splitting and returns a list of chunks with metadata

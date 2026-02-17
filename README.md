@@ -200,7 +200,7 @@ Sources:
 
 ⏱️  chat_mode took 295.83 seconds
 ```
-Here you can see the question from the user "You" and response from the bot "Bot". The score next to the sources are the similarity scores.  
+Here you can see the question from the user "You" and response from the bot "Bot". The score next to the sources are the distance value returned by FAISS.  
 After you are done you can type "exit" - to exit the chat or "stats" to see the statistics from the manifest'
 
 ```commandline
