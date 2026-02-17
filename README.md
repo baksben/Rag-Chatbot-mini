@@ -1,6 +1,6 @@
 # Rag Chatbot
 
-## Assignment Instructions
+## 1. Assignment Instructions
 
 The challenge is to build a solution that simulates an AI flow (optionally agent-based) and augmented retrieval (RAG): from data ingestion to contextualized querying. This should include:  
 - Ingestion Pipeline: allowing the system to process different types of information (plain text, PDF documents, etc.) and prepare it for analysis. 
@@ -9,11 +9,11 @@ The challenge is to build a solution that simulates an AI flow (optionally agent
 - Agents or Smart Flows: optionally designing one or more agents to collaborate or work sequentially. 
 - Interface or API: optionally allowing queries to be made and displaying the generated response, along with the sources used or intermediate reasoning. ● History: optionally recording queries and results, so the system's performance can be evaluated or errors analyzed. 
 
-## Introduction
+## 2. Introduction
 
 The Rag Chatbot is a Python application running in terminal (as per Jesus' request) that allows you to chat with PDF documents. You can ask questions about the PDFs using natural language, and the application will provide relevant responses based on the content of the documents. This bot utilizes a language model to generate accurate answers to your queries. Please note that the bot will only respond to questions related to the loaded PDFs.
 
-## Folder structure
+## 3. Folder structure
 
 <details>
 <summary><strong>Project Structure</strong></summary>
@@ -78,7 +78,7 @@ Encapsulates vector DB logic (FAISS, Chroma, Pinecone).
 - - `agent.py`: Decision-making layer (LLM orchestration). Central place for prompt logic, easy to add tools, function calls, or routing, aligns with modern agent-based LLM architectures. 
 - - `utils.py`: Shared helpers (logging, formatting, cleaning). Keeps core modules clean, and encourages reuse.
 
-### Conceptual Mapping to RAG architecture
+## 4. Conceptual Mapping to RAG architecture
 
 | RAG Component       | Folder/File                            |
 | ------------------- | -------------------------------------- |
@@ -90,8 +90,7 @@ Encapsulates vector DB logic (FAISS, Chroma, Pinecone).
 | User interaction    | `conversation.py`                      |
 | App bootstrap       | `main.py`                              |
 
-## How It Works
-
+## 5. How It Works
 
 ![Rag Chatbot](./img/rag_pipeline.png)
 
@@ -111,7 +110,7 @@ The application follows these steps to provide responses to your questions:
 
 7. Displays source citations (file name and page) and logs all interactions for evaluation
 
-## Dependencies and Installation
+## 6. Dependencies and Installation
 
 To install the Rag Chatbot, please follow these steps:
 
@@ -127,7 +126,7 @@ To install the Rag Chatbot, please follow these steps:
 OPENAI_API_KEY=your_api_key
 ```
 
-## Usage
+## 7. Usage
 
 To use the Rag Chatbot, follow these steps:
 
@@ -141,7 +140,7 @@ To use the Rag Chatbot, follow these steps:
 
 4. Ask questions in natural language about the loaded PDFs using the terminal interface.
 
-## Result
+### 7.1 Result
 After running `python main.py --ingest` you will get this answer'
 ```commandline
 Got 5,028 characters from evaluation_data_scientist.pdf (2 pages)
@@ -218,10 +217,10 @@ You: stats
 📦 Vector store:
  - vectors:         6
 ```
-## Contributing
+## 8. Contributing
 
 This repository contains the take-home assignment provided by [MTI](https://www.mingothings.com/). After an engaging interview with Jesús and Cris, I hope this chatbot effectively demonstrates my expertise in the field. 
 
-## License
+## 9. License
 
 The Rag Chatbot is released under the [MIT License](https://opensource.org/licenses/MIT).
