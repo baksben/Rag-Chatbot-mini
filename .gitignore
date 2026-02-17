@@ -2,3 +2,11 @@
 # Ignore specific files
 Summary.docx
 notebook.ipynb
+Prueba Técnica - Data_IA Engineer - RAG - EN.pdf
+
+# Vector index (FAISS)
+data/index/
+data/index/**
+
+# Chat history logs
+data/history.jsonl

@@ -9,6 +9,7 @@ import time
 # Add the current directory to Python path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from config import validate_config, get_config
+from scripts.url_ingestor import process_urls
 from scripts.pdf_processor import process_pdf_folder
 from scripts.text_ingestor import process_txt_folder
 from scripts.text_splitter import split_documents, get_chunk_stats
@@ -27,24 +28,33 @@ os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"
 def ingest_pipeline(verbose: bool = True):
     """Build (or rebuild) the vector index and save to disk."""
 
-    print("\n🚀 Running ingestion pipeline...\n")
+    print("\n Running ingestion pipeline...\n")
     validate_config()     # Ensure config is valid before proceeding
     config = get_config() # Get config values for logging and manifest
 
     print_info(f"Chunk size: {config['CHUNK_SIZE']}, overlap: {config['CHUNK_OVERLAP']}")
-    print("📂 Ingesting sources from 'data' folder (PDF + TXT)...")
+    print(" Ingesting sources from 'data' folder (PDF + TXT)...")
 
     # Reads all PDFs and TXTs from the data/ folder and returns a list of document units (pages + files)
     pdf_docs = process_pdf_folder(verbose=verbose)
     txt_docs = process_txt_folder(verbose=verbose)
-    docs = pdf_docs + txt_docs # Create a unified docs
+    
+    # URLs from data/urls.txt
+    urls_path = os.path.join("data", "urls.txt")
+    url_docs = []
+    if os.path.exists(urls_path):
+        with open(urls_path, "r", encoding="utf-8") as f:
+            urls = [line.strip() for line in f if line.strip()]
+        url_docs = process_urls(urls, verbose=verbose)
+
+    docs = pdf_docs + txt_docs + url_docs # Create a unified docs
 
     if not docs:
         print_error("No documents found. Add PDFs or TXTs to the 'data/' folder.")
 
     print_info(f"Loaded {len(docs)} document units (PDF pages + TXT files)")
 
-    print("✂️ Splitting documents into chunks...")
+    print(" Splitting documents into chunks...")
     chunks = split_documents(docs, recursive=True, verbose=verbose) # Splits documents using recursive character-based splitting and returns a list of chunks with metadata
 
     stats = get_chunk_stats(chunks) # Calculate stats about the chunks ( num_chunks, chunk_size, overlap, retrieval_k,)
@@ -52,13 +62,13 @@ def ingest_pipeline(verbose: bool = True):
     print(f"   Chunk size range: {stats['min_size']} - {stats['max_size']} chars")
     print(f"   Total size: {stats['total_size']:,} chars")
 
-    print("📦 Creating vector store...")
+    print(" Creating vector store...")
     vectorstore = create_vectorstore(chunks, verbose=verbose) # Create a FAISS vector store from the chunks and return the vectorstore object
 
-    print("💾 Persisting vector store...")
+    print(" Persisting vector store...")
     save_vectorstore(vectorstore, verbose=verbose) # Save the vectorstore to disk (e.g. as a FAISS index file)
 
-    print("🧾 Writing manifest...") # Write manifest and save in manifest path
+    print(" Writing manifest...") # Write manifest and save in manifest path
     write_manifest(
         {
             "chunk_size": config["CHUNK_SIZE"],
@@ -80,7 +90,7 @@ def print_stats(agent=None):
     """Print index + ingestion stats."""
     manifest = read_manifest()
     if manifest:
-        print("\n📊 Index stats (from manifest):")
+        print("\n Index stats (from manifest):")
         print(f" - embedding_model: {manifest.get('embedding_model')}")
         print(f" - created_at:      {manifest.get('created_at')}")
         print(f" - num_doc_units:   {manifest.get('num_doc_units')}")
@@ -89,15 +99,15 @@ def print_stats(agent=None):
         print(f" - chunk_overlap:   {manifest.get('chunk_overlap')}")
         print(f" - retrieval_k:     {manifest.get('retrieval_k')}")
     else:
-        print("\n📊 No manifest found (run --ingest first).")
+        print("\n No manifest found (run --ingest first).")
 
     # Live index size (optional)
     try:
         vs = agent.vectorstore if agent is not None else load_vectorstore(verbose=False) # Try to load vectorstore to get live stats, but don't fail if it doesn't work (e.g. no index yet)
-        print("\n📦 Vector store:")
+        print("\n Vector store:")
         print(f" - vectors:         {vs.index.ntotal}")
     except Exception as e:
-        print(f"\n📦 Vector store: (could not load) {e}")
+        print(f"\n  Vector store: (could not load) {e}")
 
     print()
 
@@ -160,7 +170,7 @@ def run_chat_loop(agent: RAGAgent):
 @timer
 def chat_mode():
     """Load persisted index and start chat."""
-    print("\n🤖 Starting chat mode...\n")
+    print("\n  Starting chat mode...\n")
     validate_config()
 
     manifest = read_manifest()
@@ -200,7 +210,7 @@ def main():
     except ValueError as e:
         print_error(f"Configuration error: {e}")
     except KeyboardInterrupt:
-        print("\n\n👋 Interrupted by user. Goodbye!")
+        print("\n\n Interrupted by user. Goodbye!")
     except Exception as e:
         print_error(f"Unexpected error: {e}")
 
